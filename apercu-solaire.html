@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>(M)AccSim Ombrières — étude de solarisation de parking</title>
-  <meta name="description" content="Simulation complète d'ombrières photovoltaïques de parking : dimensionnement, production, autoconsommation, loi APER, rentabilité et tiers-investissement.">
+  <title>APERçu Solaire — simulateur de solarisation des parkings</title>
+  <meta name="description" content="APERçu Solaire, le simulateur intelligent de solarisation des parkings : repérage des parcs soumis à la loi APER, conformité, dimensionnement des ombrières, production et rentabilité.">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
@@ -230,6 +230,39 @@
     .plan .pz{fill:color-mix(in srgb,var(--muted) 12%,transparent);stroke:var(--muted);stroke-width:1.2}
     .plan .pc{fill:var(--c-prod);opacity:.85}
     .plan text{fill:var(--muted);font-size:11px}
+
+    /* ——— accueil & repérage ——— */
+    .hero-card{padding:20px 22px}
+    .hero-card h2.disp{font-family:var(--font-disp);font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin:0}
+    .hero-card h2.disp .mk{color:var(--accent-ink)}
+    .hero-card p.lead{color:var(--muted);margin:4px 0 14px;max-width:760px}
+    .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .feat{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--soft);border:1px solid var(--line-strong);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+    .feat:hover{border-color:var(--accent)}
+    .feat .ic{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:1.1rem}
+    .feat b{display:block;font-size:.95rem}
+    .feat small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px;line-height:1.35}
+    .scanlay{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+    .scanmap{position:sticky;top:12px}
+    .scanmap #map{height:calc(100vh - 60px);min-height:480px}
+    .plist{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto;margin-top:10px}
+    .pc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+    .pc:hover,.pc.on{border-color:var(--accent)}
+    .pc.eq{opacity:.6}
+    .pc .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .pc .nm{font-weight:700;font-size:.9rem}
+    .pc .sf{font-weight:700;font-size:1.05rem;white-space:nowrap}
+    .pc .meta{color:var(--muted);font-size:.78rem;margin-top:2px}
+    .tg{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:999px;margin:6px 4px 0 0;border:1px solid var(--line-strong);color:var(--muted)}
+    .tg.due{color:#fff;background:var(--bad);border-color:var(--bad)}
+    .tg.soon{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+    .tg.done{color:var(--ok);border-color:var(--ok)}
+    .tg.grid{color:var(--c-load);border-color:var(--c-load)}
+    .mlegend{background:rgba(17,23,15,.9);color:#edf2e4;padding:8px 10px;border-radius:8px;font-size:.76rem;line-height:1.7}
+    .mlegend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+    .fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px}
+    .fi{font-size:.86rem}.fi span{display:block;color:var(--muted);font-size:.74rem;font-weight:600}
+    @media (max-width:1050px){ .scanlay{grid-template-columns:minmax(0,1fr)} .scanmap{position:static} .scanmap #map{height:60vh;min-height:360px} }
     #report{display:none}
     @media (max-width:1050px){
       .layout{grid-template-columns:minmax(0,1fr)}
@@ -285,8 +318,8 @@
         <rect x="3" y="35" width="34" height="2" rx="1" fill="#97a68d"/>
       </svg>
       <div>
-        <h1>(M)AccSim <span class="mk">Ombrières</span></h1>
-        <div class="baseline">Étude de solarisation de parking — dimensionnement, production, autoconsommation, loi APER, rentabilité</div>
+        <h1>APERçu <span class="mk">Solaire</span></h1>
+        <div class="baseline">Le simulateur intelligent de solarisation des parkings</div>
       </div>
     </div>
     <div class="top-actions">
@@ -307,24 +340,73 @@
       </div>
       <button class="btn primary" id="btn_print" type="button">🖨 Étude PDF</button>
       <button class="btn ghost" id="btn_theme" type="button" title="Basculer thème clair / sombre">☾ Thème</button>
-      <a class="btn ghost" href="index.html" title="Retour à (M)AccSim">(M)AccSim ↗</a>
+      <a class="btn ghost" href="index.html" title="Ouvrir (M)AccSim (autoconsommation collective)">(M)AccSim ↗</a>
     </div>
   </header>
 
   <nav class="stepper" id="stepper" aria-label="Étapes de l'étude">
-    <button type="button" data-step="1"><b>1</b> Site &amp; parking</button>
+    <button type="button" data-step="0"><b>0</b> Repérer les parkings</button>
+    <button type="button" data-step="1"><b>1</b> Conformité APER</button>
     <button type="button" data-step="2"><b>2</b> Ombrières &amp; production</button>
     <button type="button" data-step="3"><b>3</b> Consommation</button>
-    <button type="button" data-step="4"><b>4</b> Économie</button>
+    <button type="button" data-step="4"><b>4</b> Rentabilité</button>
     <button type="button" data-step="5"><b>5</b> Étude complète</button>
   </nav>
 
   <main class="layout" id="layout">
     <div class="steps">
+      <!-- ═════ 0 · REPÉRAGE DES PARCS ASSUJETTIS ═════ -->
+      <section class="step" data-step="0">
+        <div class="card hero-card">
+          <h2 class="disp">Le simulateur intelligent de <span class="mk">solarisation des parkings</span></h2>
+          <p class="lead">Repérez les parcs soumis à l’obligation de la loi APER sur une zone, puis simulez chacun en détail, de la conformité à la rentabilité.</p>
+          <div class="feats">
+            <button type="button" class="feat" data-go="1"><span class="ic">⚖</span><span><b>Conformité APER</b><small>Seuils, échéances, surface à ombrager, combinaison ombrières + arbres (loi Huwart), sanctions</small></span></button>
+            <button type="button" class="feat" data-go="2"><span class="ic">▦</span><span><b>Dimensionnement des ombrières</b><small>Couverture, places, modules, orientation et implantation des rangées sur la photo aérienne</small></span></button>
+            <button type="button" class="feat" data-go="2"><span class="ic">☀</span><span><b>Estimation de production</b><small>Calcul horaire sur données météo réelles, P50 / P90, autoconsommation du site</small></span></button>
+            <button type="button" class="feat" data-go="4"><span class="ic">€</span><span><b>Simulation de rentabilité</b><small>Achat, vente totale, tiers-investissement, location du parking : VAN, TRI, retour</small></span></button>
+          </div>
+        </div>
+        <div class="scanlay">
+          <div>
+            <div class="card">
+              <h2>Repérer les parkings assujettis</h2>
+              <p class="sub">Emprises BD TOPO® IGN et OpenStreetMap, regroupées en parcs, comparées au seuil de 1 500 m² ; parcs déjà équipés écartés (registre ODRÉ, ombrières OSM).</p>
+              <div class="search" style="margin-bottom:6px">
+                <div class="inp"><input id="scan_q" type="text" placeholder="Zone commerciale, commune, adresse…" autocomplete="off" aria-label="Zone d'étude"></div>
+                <ul id="scan_sugg" class="sugg" role="listbox"></ul>
+              </div>
+              <div class="field"><label for="scan_rad">Rayon d’analyse : <b id="scan_rad_v">1,5</b> km</label><input type="range" id="scan_rad" min="0.3" max="6" step="0.1" value="1.5"></div>
+              <div class="fgrid" style="margin-top:8px">
+                <div class="field"><label for="scan_src">Source des emprises</label><div class="inp"><select id="scan_src"><option value="bdtopo">BD TOPO® IGN (repli OSM)</option><option value="both">BD TOPO® + OpenStreetMap</option><option value="osm">OpenStreetMap seul</option></select></div></div>
+                <div class="field"><label for="scan_seuil">Seuil retenu</label><div class="inp"><input type="number" id="scan_seuil" value="1500" min="100" step="100"><span class="unit">m²</span></div></div>
+              </div>
+              <details class="adv"><summary>Regroupement et parcs déjà équipés</summary>
+                <label class="chk"><input type="checkbox" id="scan_fusion" checked> <span>Regrouper les emprises contiguës (un parc découpé en îlots et allées)</span></label>
+                <div class="field"><label for="scan_tol">Distance de regroupement : <b id="scan_tol_v">20</b> m</label><input type="range" id="scan_tol" min="0" max="60" step="5" value="20"></div>
+                <label class="chk"><input type="checkbox" id="scan_odre" checked> <span>Croiser le registre ODRÉ des installations existantes</span></label>
+                <label class="chk"><input type="checkbox" id="scan_solosm" checked> <span>Détecter les ombrières / générateurs solaires cartographiés (OSM)</span></label>
+                <label class="chk"><input type="checkbox" id="scan_showdone"> <span>Afficher aussi les parcs déjà équipés</span></label>
+                <div class="field"><label for="scan_tolpv">Rayon de rattachement d’une installation : <b id="scan_tolpv_v">80</b> m</label><input type="range" id="scan_tolpv" min="0" max="200" step="10" value="80"></div>
+              </details>
+              <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn primary" type="button" id="btn_scan">Analyser la zone</button><button class="btn" type="button" id="btn_scan_here">Analyser la vue carte</button></div>
+              <div id="scan_log" class="note" style="margin-top:8px">Saisissez une zone ou déplacez la carte, puis lancez l’analyse.</div>
+            </div>
+            <div class="card">
+              <div class="cardhead"><h2>Parcs à équiper</h2><div style="display:flex;gap:6px"><button class="btn sm ghost" type="button" id="btn_scan_csv">CSV</button><button class="btn sm ghost" type="button" id="btn_scan_geo">GeoJSON</button></div></div>
+              <div class="kpis" id="scan_kpis"></div>
+              <div class="field" style="margin-top:10px"><label for="scan_tri">Trier par</label><div class="inp"><select id="scan_tri"><option value="score">Score d’opportunité</option><option value="surf">Surface décroissante</option><option value="ech">Échéance la plus proche</option><option value="dist">Distance au poste source</option></select></div></div>
+              <div id="scan_list" class="plist"></div>
+            </div>
+          </div>
+          <div class="scanmap" id="map_slot0"></div>
+        </div>
+      </section>
+
       <!-- ═════ 1 · SITE & PARKING ═════ -->
       <section class="step" data-step="1">
         <div class="card">
-          <h2>Localisation du parking</h2>
+          <h2>Site et parking</h2>
           <p class="sub">Recherchez l’adresse, puis délimitez le parking : dessin sur la photo aérienne, ou détection automatique des parkings OpenStreetMap.</p>
           <div class="search">
             <div class="inp"><input id="addr" type="text" placeholder="Adresse, commune ou coordonnées « 45.76, 4.84 »" autocomplete="off" aria-label="Adresse"></div>
@@ -332,7 +414,7 @@
             <ul id="addr_sugg" class="sugg" role="listbox"></ul>
           </div>
           <div id="site_info" class="note"></div>
-          <div class="mapwrap" style="margin-top:8px">
+          <div id="map_slot1" style="margin-top:8px"><div class="mapwrap" id="mapwrap">
             <div id="map"></div>
             <div class="maptools" id="maptools">
               <button class="btn sm" id="btn_draw" type="button">✏️ Dessiner une zone</button>
@@ -340,7 +422,7 @@
               <button class="btn sm" id="btn_fit" type="button" title="Recentrer sur les zones">⤢</button>
             </div>
             <div id="draw_hint" class="drawhint" hidden></div>
-          </div>
+          </div></div>
           <div id="osm_list"></div>
           <div id="zones" class="zones"></div>
         </div>
@@ -350,7 +432,7 @@
           <div id="form_parking"></div>
         </div>
         <div class="card" id="aper_card"></div>
-        <div class="stepnav"><span></span><button class="btn primary" type="button" data-go="2">Ombrières &amp; production →</button></div>
+        <div class="stepnav"><button class="btn" type="button" data-go="0">← Repérage</button><button class="btn primary" type="button" data-go="2">Ombrières &amp; production →</button></div>
       </section>
 
       <!-- ═════ 2 · OMBRIÈRES & PRODUCTION ═════ -->
@@ -395,12 +477,12 @@
           <div id="form_bat"></div>
         </div>
         <div class="card"><h2>Bilan énergétique</h2><div id="res_balance"></div></div>
-        <div class="stepnav"><button class="btn" type="button" data-go="2">← Ombrières</button><button class="btn primary" type="button" data-go="4">Économie →</button></div>
+        <div class="stepnav"><button class="btn" type="button" data-go="2">← Ombrières</button><button class="btn primary" type="button" data-go="4">Rentabilité →</button></div>
       </section>
 
       <!-- ═════ 4 · ÉCONOMIE ═════ -->
       <section class="step" data-step="4">
-        <div class="card"><h2>Comparaison des montages</h2><p class="sub">Point de vue du propriétaire du parking, sur la durée d’analyse.</p><div id="res_scen"></div></div>
+        <div class="card"><h2>Simulation de rentabilité — comparaison des montages</h2><p class="sub">Point de vue du propriétaire du parking, sur la durée d’analyse.</p><div id="res_scen"></div></div>
         <div class="card">
           <h2>Électricité achetée</h2>
           <p class="sub">Part variable du prix (fourniture + acheminement + taxes, HT) : c’est elle que l’autoconsommation évite.</p>
@@ -430,18 +512,18 @@
       <!-- ═════ 5 · ÉTUDE ═════ -->
       <section class="step" data-step="5">
         <div id="study"></div>
-        <div class="stepnav"><button class="btn" type="button" data-go="4">← Économie</button><button class="btn primary" type="button" id="btn_print2">🖨 Imprimer / PDF</button></div>
+        <div class="stepnav"><button class="btn" type="button" data-go="4">← Rentabilité</button><button class="btn primary" type="button" id="btn_print2">🖨 Imprimer / PDF</button></div>
       </section>
     </div>
     <aside class="summary" id="summary"></aside>
   </main>
 
   <footer class="foot">
-    Simulation indicative : elle ne remplace ni l’étude de structure et de sol, ni la proposition de raccordement d’Enedis, ni un avis juridique.
+    APERçu Solaire — simulation indicative : elle ne remplace ni l’étude de structure et de sol, ni la proposition de raccordement d’Enedis, ni un avis juridique.
     Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (ERA5, Copernicus — CC BY 4.0) ·
     photographies aériennes et géocodage <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN Géoplateforme</a> ·
     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© contributeurs OpenStreetMap</a> (ODbL) ·
-    <a href="https://adresse.data.gouv.fr/" target="_blank" rel="noopener">Base Adresse Nationale</a>.
+    <a href="https://adresse.data.gouv.fr/" target="_blank" rel="noopener">Base Adresse Nationale</a> · BD TOPO® et API Carto IGN · registre ODRÉ · open data Enedis / Agence ORE · API Recherche d’entreprises.
     Tous les calculs sont faits dans votre navigateur ; aucune donnée n’est transmise à un tiers en dehors de ces services.
   </footer>
 </div>
@@ -1858,10 +1940,15 @@ document.addEventListener('click', e => {
 
 /* ───────────── étapes ───────────── */
 function goStep(n) {
-  CUR_STEP = clamp(n, 1, 5);
+  CUR_STEP = clamp(n, 0, 5);
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.step === CUR_STEP));
-  document.querySelectorAll('#stepper button').forEach(b => { const k = +b.dataset.step; b.classList.toggle('on', k === CUR_STEP); b.classList.toggle('done', k < CUR_STEP); });
-  $('layout').classList.toggle('full', CUR_STEP === 5);
+  document.querySelectorAll('#stepper button').forEach(b => { const k = +b.dataset.step; b.classList.toggle('on', k === CUR_STEP); b.classList.toggle('done', k > 0 && k < CUR_STEP); });
+  $('layout').classList.toggle('full', CUR_STEP === 5 || CUR_STEP === 0);
+  // une seule carte, déplacée entre le repérage (0) et le site (1)
+  const slot = $(CUR_STEP === 0 ? 'map_slot0' : 'map_slot1'), mw = $('mapwrap');
+  if (mw && slot && mw.parentElement !== slot) slot.appendChild(mw);
+  $('maptools').classList.toggle('hide', CUR_STEP === 0 || !MAP.map);
+  if (typeof scanLayers === 'function') scanLayers(CUR_STEP === 0);
   if (CUR_STEP <= 1 && MAP.map) setTimeout(() => MAP.map.invalidateSize(), 50);
   try { history.replaceState(null, '', location.pathname + location.search + '#etape' + CUR_STEP); } catch (e) { /* file:// */ }
   render();
@@ -2019,7 +2106,7 @@ function renderZoneList() {
   const Z = P.parking.zones;
   $('zones').innerHTML = Z.length ? Z.map(z => `<div class="zone" data-zid="${z.id}"><span class="sw"></span>
       <input value="${esc(z.name)}" data-zname="${z.id}" aria-label="Nom de la zone">
-      <span class="meta">${fmt(polyAreaM2(z.pts))} m²${fin(z.capacity) ? ` · ${fmt(z.capacity)} places (OSM)` : ''} · ${z.src === 'osm' ? 'OpenStreetMap' : 'dessin'}</span>
+      <span class="meta">${fmt(polyAreaM2(z.pts))} m²${fin(z.capacity) ? ` · ${fmt(z.capacity)} places (OSM)` : ''} · ${{ osm: 'OpenStreetMap', bdtopo: 'BD TOPO® IGN' }[z.src] || 'dessin'}</span>
       <button type="button" class="btn sm ghost" data-zedit="${z.id}">${MAP.sel === z.id ? 'Terminer' : 'Modifier'}</button>
       <button type="button" class="btn sm ghost" data-zdel="${z.id}" aria-label="Supprimer">🗑</button></div>`).join('')
     + `<div class="note">Total : <b>${fmt(zonesArea())} m²</b>. Pour modifier une zone : clic dessus, glisser les sommets (clic droit pour en supprimer un, poignées intermédiaires pour en ajouter).</div>`
@@ -2630,7 +2717,7 @@ function htmlCapex() {
 }
 function htmlAper() {
   const ep = effPark(), canopy = RES ? RES.sz.canopy : sizing(ep, P.pv).canopy, ap = aperCheck(ep, canopy);
-  let h = `<div class="cardhead"><div><h2>Loi APER — obligation d’ombrières</h2><p class="sub">Article 40 de la loi n° 2023-175 du 10 mars 2023, décret n° 2024-1023 du 13 novembre 2024, modifié par la loi du 26 novembre 2025.</p></div>${aperBadge(ap)}</div>`;
+  let h = `<div class="cardhead"><div><h2>Loi APER — obligation d’ombrières</h2><p class="sub">Article 40 de la loi n° 2023-175 du 10 mars 2023, décret n° 2024-1023 du 13 novembre 2024, modifié par la loi n° 2025-1129 du 26 novembre 2025 (loi Huwart).</p></div>${aperBadge(ap)}</div>`;
   if (!(ap.S > 0) && !ep.indoor) return h + '<div class="note">Délimitez le parking ou saisissez sa surface pour vérifier l’obligation.</div>';
   if (!ap.soumis) return h + `<div class="msg ok">${esc(ap.motif)}</div>`;
   const late = fin(ap.daysLeft) && ap.daysLeft < 0;
@@ -2643,7 +2730,8 @@ function htmlAper() {
     const need = Math.max(ap.requiredMixte, ap.required - ap.treesArea);
     h += `<div class="msg bad">✕ Il manque environ <b>${fmt(ap.manque)} m²</b> de canopée (≈ ${fmt(ap.manque / Math.max(1, num(P.pv.canopyPerPlace, 13)))} places couvertes). <a href="#" data-cover="${Math.ceil(need / ap.S * 1000) / 10}">Ajuster la couverture</a></div>`;
   }
-  if (late) h += `<div class="note">Échéance passée : le gestionnaire s’expose à une sanction ; un calendrier de travaux engagé (commande signée) est à faire valoir auprès de la préfecture.</div>`;
+  if (late) h += `<div class="note">Échéance passée : le gestionnaire s’expose à une sanction.</div>`;
+  h += `<div class="note" style="margin-top:6px">Report possible sous conditions cumulatives (contrat d’engagement avec acompte, puis bon de commande — décret n° 2024-1104) : jusqu’au 1er janvier 2028 pour les parcs ≥ 10 000 m², jusqu’en 2030 pour les autres. La surface retenue ici est une emprise : la « surface de référence » du décret (voies, espaces verts, places PMR) est à vérifier au cas par cas.</div>`;
   const places = num(ep.places, sizing(ep, P.pv).places);
   if (places > 20 && P.parking.kind !== 'residentiel' && P.parking.kind !== 'public') h += `<div class="note" style="margin-top:6px">À vérifier aussi : bâtiment non résidentiel avec parking de plus de 20 places → au moins un point de recharge par tranche de 20 places (loi LOM, depuis le 1er janvier 2025), soit ≈ <b>${Math.ceil(places / 20)}</b> point(s) pour ${fmt(places)} places.</div>`;
   return h;
@@ -2671,6 +2759,7 @@ function studyHTML(W, print) {
       <tr><td>Adresse / repère</td><td>${esc(P.site.label || '—')}</td></tr><tr><td>Coordonnées</td><td>${P.site.lat.toFixed(5)}, ${P.site.lon.toFixed(5)}</td></tr>
       <tr><td>Surface du parking</td><td>${fmt(ep.surface)} m²</td></tr><tr><td>Places</td><td>${fmt(sz.places)}</td></tr>
       <tr><td>Usage</td><td>${{ salaries: 'Salariés / flotte', clients: 'Clientèle', public: 'Public / collectivité', residentiel: 'Résidentiel' }[P.parking.kind] || '—'}</td></tr>
+      ${P.scan ? `<tr><td>Repérage</td><td>${esc(P.scan.source)}${P.scan.morceaux > 1 ? ' · ' + P.scan.morceaux + ' emprises' : ''} · score ${P.scan.score}/100</td></tr><tr><td>Réseau</td><td>${P.scan.poste ? 'poste source ' + esc(P.scan.poste) + (fin(P.scan.distPoste) ? ' à ' + fmt(P.scan.distPoste, 1) + ' km' : '') + ' · ' : ''}${esc(P.scan.raccord || '')}</td></tr>` : ''}
       <tr><td>Zones délimitées</td><td>${P.parking.zones.length ? P.parking.zones.map(z => esc(z.name) + ' (' + fmt(polyAreaM2(z.pts)) + ' m²)').join(', ') : 'surface saisie'}</td></tr></tbody></table></div>
       <div class="plan">${planSvg(Math.min(W, 640), 320) || '<div class="note">Plan non disponible (surface saisie sans contour).</div>'}${P.parking.zones.length ? '<div class="note">Implantation indicative des rangées d’ombrières (en couleur), orientée selon l’azimut retenu.</div>' : ''}</div></div>`;
   h += sec(2, 'Site et parking', siteT);
@@ -2727,7 +2816,7 @@ function studyHTML(W, print) {
       <li><b>Charges</b> : maintenance ${fmt(num(P.fin.maint), 1)} €/kWc/an, assurance ${fmt(num(P.fin.insurance), 2)} %/an, IFER ${fmt(num(P.fin.ifer), 3)} €/kW/an au-delà de 100 kW, remplacement des onduleurs l’année ${fmt(num(P.fin.invYear))}, indexation ${fmt(num(P.fin.opexInfl), 1)} %/an, dégradation des modules ${fmt(num(P.fin.deg), 2)} %/an.</li>
       <li><b>Tiers-investissement</b> : loyer calculé pour un TRI investisseur de ${fmt(num(P.fin.tp.irrTarget), 1)} % ; PPA à ${fmt(num(P.fin.tp.ppaPrice), 3)} €/kWh indexé ${fmt(num(P.fin.tp.ppaEsc), 1)} %/an.</li>
       <li><b>Limites</b> : étude de pré-faisabilité. Ne sont pas modélisés finement : ombrages proches heure par heure, contraintes de structure (vent, neige, sols, réseaux enterrés), éclairage et eaux pluviales, délais et coûts réels de raccordement, prix de marché négatifs.</li>
-      <li><b>Références</b> : loi n° 2023-175 du 10 mars 2023 (art. 40) ; décret n° 2024-1023 du 13 novembre 2024 ; loi du 26 novembre 2025 de simplification du droit de l’urbanisme et du logement ; arrêté tarifaire S21 modifié (1er juin 2026) ; cahier des charges CRE de l’appel d’offres simplifié 100–500 kWc ; barème IFER 2026 ; photovoltaique.info.</li></ul>`;
+      <li><b>Références</b> : loi n° 2023-175 du 10 mars 2023 (art. 40) ; décret n° 2024-1023 du 13 novembre 2024 ; décret n° 2024-1104 du 3 décembre 2024 (reports) ; loi n° 2025-1129 du 26 novembre 2025 (loi Huwart) ; arrêté tarifaire S21 modifié (1er juin 2026) ; cahier des charges CRE de l’appel d’offres simplifié 100–500 kWc ; barème IFER 2026 ; photovoltaique.info.</li></ul>`;
   h += sec(11, 'Hypothèses, limites et sources', hyp);
   const head = print ? '' : `<div class="card"><div class="cardhead"><div><h2 style="font-size:1.35rem">${esc(P.name)}</h2><p class="sub">Étude de solarisation du parking — ${today}</p></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" type="button" data-exp="hourly">⏱ Bilan horaire</button><button class="btn" type="button" data-exp="cash">€ Flux</button><button class="btn" type="button" data-exp="maccsim">☀ Vers (M)AccSim</button><button class="btn primary" type="button" id="btn_print3">🖨 PDF</button></div></div></div>`;
@@ -2739,12 +2828,12 @@ function buildReport() {
   if (!RES) { $('report').innerHTML = '<p>Étude non disponible : localisez le site.</p>'; return; }
   const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const sz = RES.sz;
-  $('report').innerHTML = `<div class="rp-cover"><div><div style="font-family:var(--font-disp);font-size:13pt;color:#7a5300;font-weight:700">(M)AccSim Ombrières</div>
+  $('report').innerHTML = `<div class="rp-cover"><div><div style="font-family:var(--font-disp);font-size:13pt;color:#7a5300;font-weight:700">APERçu Solaire — le simulateur intelligent de solarisation des parkings</div>
       <h1 style="font-size:28pt;margin:30mm 0 6mm">${esc(P.name)}</h1><div style="font-size:14pt">Étude de solarisation du parking par ombrières photovoltaïques</div>
       <div style="margin-top:8mm;font-size:11pt;color:#555">${esc(P.site.label || '')}<br>${today}</div></div>
       <div class="plan" style="max-width:150mm">${planSvg(640, 300)}</div>
       <div class="kpis">${kpi('Puissance', kw(sz.kwc))}${kpi('Production', kwh(RES.B1.prod) + '/an')}${kpi('Autoconsommation', pct(RES.B1.rateSC))}${kpi('Investissement', keur(RES.A.cap.net))}</div>
-      <p style="font-size:8.5pt;color:#666">Simulation indicative réalisée avec (M)AccSim Ombrières. Elle ne remplace ni une étude de structure et de sol, ni la proposition de raccordement du gestionnaire de réseau, ni un avis juridique.</p></div>` + studyHTML(700, true);
+      <p style="font-size:8.5pt;color:#666">Simulation indicative réalisée avec APERçu Solaire. Elle ne remplace ni une étude de structure et de sol, ni la proposition de raccordement du gestionnaire de réseau, ni un avis juridique.</p></div>` + studyHTML(700, true);
 }
 function doPrint() { buildReport(); setTimeout(() => window.print(), 60); }
 window.addEventListener('beforeprint', buildReport);
@@ -2890,10 +2979,426 @@ async function init() {
     catch (e) { toast('Lien de partage illisible.'); }
   }
   if (!loaded) { const cur = LS.get('omb.current', null); if (cur && cur.project) loadProject(cur.project, cur.imports); else loadProject(newProject(), null); }
-  const m = location.hash.match(/^#etape([1-5])$/);
-  goStep(m ? +m[1] : (hasSite() ? 2 : 1));
+  restoreScan();
+  const m = location.hash.match(/^#etape([0-5])$/);
+  goStep(m ? +m[1] : (hasSite() ? 2 : 0));
   if (!hasSite()) setTimeout(() => $('addr').focus(), 100);
 }
+
+
+/* ════════════════════════════════════════════════════════════════════
+   REPÉRAGE (ex-PARASOL) — parcs de stationnement extérieurs assujettis
+   à l'article 40 sur une zone : emprises BD TOPO® (WFS Géoplateforme) ou
+   OpenStreetMap, regroupement des emprises contiguës, exclusion des parcs
+   déjà équipés (registre ODRÉ, générateurs solaires OSM), poste source le
+   plus proche, propriétaire présumé (cadastre, SIRENE), score
+   d'opportunité. Chaque parc s'ouvre ensuite dans le simulateur détaillé.
+   ════════════════════════════════════════════════════════════════════ */
+const WFS = 'https://data.geopf.fr/wfs/ows';
+const COUCHES_BDTOPO = ['BDTOPO_V3:equipement_de_transport', 'BDTOPO_V3:zone_d_activite_ou_d_interet'];
+const NATURE_PARKING = /(parking|stationnement|aire de repos|aire de service)/i;
+const FILIERE_PV = /(solaire|photovolt)/i;
+const SCAN = { parcs: [], postes: [], installs: [], solosm: [], center: null, rad: 1.5, yield: null, diag: {}, layer: null, aux: null, circle: null, legend: null, sel: null };
+const S_ = v => v == null ? '' : String(v);
+const scanLog = (m, err) => { const el = $('scan_log'); el.innerHTML = m; el.style.color = err ? 'var(--bad)' : ''; };
+
+/* ── géométrie des emprises ── */
+// ordre des coordonnées GeoJSON / WFS : en France, latitude et longitude ne se confondent pas
+function versLatLon(c) { const [a, b] = c; return (Math.abs(a) > Math.abs(b) && Math.abs(a) <= 90 && Math.abs(a) > 20) ? [a, b] : [b, a]; }
+function ringsDepuisGeoJSON(geom) {
+  const out = [], poly = g => g.forEach((ring, i) => out.push({ role: i ? 'inner' : 'outer', pts: ring.map(versLatLon) }));
+  if (!geom) return out;
+  if (geom.type === 'Polygon') poly(geom.coordinates);
+  else if (geom.type === 'MultiPolygon') geom.coordinates.forEach(poly);
+  return out;
+}
+function openRing(pts) { const a = pts[0], b = pts[pts.length - 1]; return pts.length > 3 && Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9 ? pts.slice(0, -1) : pts; }
+function bboxOf(rings) { let s = 90, n = -90, w = 180, e = -180; rings.forEach(r => r.pts.forEach(p => { s = Math.min(s, p[0]); n = Math.max(n, p[0]); w = Math.min(w, p[1]); e = Math.max(e, p[1]); })); return { s, n, w, e }; }
+function ecartM(a, b) {
+  const latRef = (a.s + a.n + b.s + b.n) / 4, mLat = 111320, mLon = 111320 * Math.cos(latRef * RAD);
+  return Math.hypot(Math.max(0, a.w - b.e, b.w - a.e) * mLon, Math.max(0, a.s - b.n, b.s - a.n) * mLat);
+}
+function pointDansAnneau(pt, c) {
+  let dans = false;
+  for (let i = 0, j = c.length - 1; i < c.length; j = i++) {
+    const yi = c[i][0], xi = c[i][1], yj = c[j][0], xj = c[j][1];
+    if (((yi > pt[0]) !== (yj > pt[0])) && (pt[1] < (xj - xi) * (pt[0] - yi) / (yj - yi) + xi)) dans = !dans;
+  }
+  return dans;
+}
+function pointDansParc(pt, rings) {
+  let d = false;
+  rings.forEach(r => { if (r.role !== 'inner' && pointDansAnneau(pt, r.pts)) d = true; });
+  rings.forEach(r => { if (r.role === 'inner' && pointDansAnneau(pt, r.pts)) d = false; });
+  return d;
+}
+function distAuParc(pt, p) {
+  if (pointDansParc(pt, p.rings)) return 0;
+  let best = Infinity; p.rings.forEach(r => r.pts.forEach(q => { best = Math.min(best, distKm(pt[0], pt[1], q[0], q[1]) * 1000); }));
+  return best;
+}
+// regroupement transitif des emprises distantes de moins de `tol` mètres
+function regrouper(list, tol) {
+  const n = list.length, vu = new Array(n).fill(false), out = [];
+  for (let i = 0; i < n; i++) {
+    if (vu[i]) continue;
+    const pile = [i], grp = []; vu[i] = true;
+    while (pile.length) {
+      const k = pile.pop(); grp.push(list[k]);
+      for (let j = 0; j < n; j++) if (!vu[j] && ecartM(list[k].bbox, list[j].bbox) <= tol) { vu[j] = true; pile.push(j); }
+    }
+    out.push(grp);
+  }
+  return out;
+}
+
+/* ── sources ── */
+async function overpassQuery(q) {
+  let last;
+  for (const url of OVERPASS) {
+    try {
+      const r = await fetchTimeout(url, 60000, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } catch (e) { last = e; }
+  }
+  throw last;
+}
+async function bdtopoParkings(c, radKm) {
+  const dLat = radKm / 111.32, dLon = radKm / (111.32 * Math.cos(c.lat * RAD));
+  const w = c.lng - dLon, e = c.lng + dLon, s = c.lat - dLat, n = c.lat + dLat;
+  const feats = [], ok = [];
+  for (const couche of COUCHES_BDTOPO) {
+    for (const bbox of [`${w},${s},${e},${n},EPSG:4326`, `${s},${w},${n},${e},urn:ogc:def:crs:EPSG::4326`]) {
+      try {
+        const u = `${WFS}?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=${encodeURIComponent(couche)}&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=3000&BBOX=${encodeURIComponent(bbox)}`;
+        const r = await fetchTimeout(u, 30000); if (!r.ok) continue;
+        const j = await r.json(); if (!j.features || !j.features.length) continue;
+        j.features.filter(f => { const p = f.properties || {}; return NATURE_PARKING.test([p.nature, p.nature_detaillee, p.categorie, p.usage1].map(S_).join(' ')); }).forEach(f => feats.push({ f, couche }));
+        ok.push(couche); break;
+      } catch (_) { /* variante suivante */ }
+    }
+  }
+  return { feats, couchesOk: [...new Set(ok)] };
+}
+async function osmParkings(c, radKm) {
+  return overpassQuery(`[out:json][timeout:90];(way["amenity"="parking"](around:${radKm * 1000},${c.lat},${c.lng});relation["amenity"="parking"](around:${radKm * 1000},${c.lat},${c.lng}););out geom;`);
+}
+async function osmSolaire(c, radKm) {
+  const q = `[out:json][timeout:60];(way["power"="generator"]["generator:source"="solar"](around:${radKm * 1000},${c.lat},${c.lng});node["power"="generator"]["generator:source"="solar"](around:${radKm * 1000},${c.lat},${c.lng});way["power"="plant"]["plant:source"="solar"](around:${radKm * 1000},${c.lat},${c.lng}););out center tags;`;
+  try {
+    const j = await overpassQuery(q);
+    return (j.elements || []).map(el => { const pt = el.type === 'node' ? [el.lat, el.lon] : (el.center ? [el.center.lat, el.center.lon] : null); return pt ? { pt, tags: el.tags || {} } : null; }).filter(Boolean);
+  } catch (_) { return []; }
+}
+async function odreInstallations(lat, lon, radKm) {
+  const cibles = [
+    { b: 'https://opendata.reseaux-energies.fr', id: 'registre-national-installation-production-stockage-electricite-agrege' },
+    { b: 'https://opendata.reseaux-energies.fr', id: 'registre-national-installation-production-stockage-electricite' },
+    { b: 'https://odre.opendatasoft.com', id: 'registre-national-installation-production-stockage-electricite-agrege' },
+  ];
+  for (const c of cibles) {
+    try {
+      const u = `${c.b}/api/explore/v2.1/catalog/datasets/${c.id}/records?where=${encodeURIComponent(`distance(geo_point_2d, GEOM'POINT(${lon} ${lat})', ${Math.max(1, Math.round(radKm + 1))}km)`)}&limit=100`;
+      const r = await fetchTimeout(u, 20000); if (!r.ok) continue;
+      const j = await r.json(); if (!j.results) continue;
+      const out = j.results.map(rec => {
+        const g = rec.geo_point_2d || {}, la = g.lat ?? rec.latitude, lo = g.lon ?? rec.longitude;
+        if (!la || !lo) return null;
+        return { pt: [la, lo], nom: S_(rec.nominstallation || rec.nom_installation || 'Installation'), filiere: S_(rec.filiere || rec.filiere_de_production || rec.technologie || rec.combustible),
+          puis: rec.puismaxinstallee ?? rec.puis_max_installee ?? rec.puismaxrac ?? rec.puissance_installee ?? null, mes: S_(rec.datemiseenservice || rec.date_mise_en_service || ''), commune: S_(rec.commune || rec.nom_commune || ''), agrege: /agrege/.test(c.id) };
+      }).filter(Boolean);
+      if (out.length) return out;
+    } catch (_) { /* source suivante */ }
+  }
+  return [];
+}
+async function postesSources(lat, lon, radKm) {
+  for (const { b, id } of [{ b: 'https://data.enedis.fr', id: 'poste-source' }, { b: 'https://opendata.agenceore.fr', id: 'postes-source' }]) {
+    try {
+      const u = `${b}/api/explore/v2.1/catalog/datasets/${id}/records?where=${encodeURIComponent(`distance(geo_point_2d, GEOM'POINT(${lon} ${lat})', ${Math.round(radKm)}km)`)}&limit=40`;
+      const r = await fetchTimeout(u, 20000); if (!r.ok) continue;
+      const j = await r.json();
+      const out = (j.results || []).map(rec => { const g = rec.geo_point_2d || {}; return { nom: S_(rec.nom_poste || rec.nom || rec.libelle || rec.code_poste || 'sans nom'), commune: S_(rec.commune || rec.nom_commune || rec.libelle_commune || ''), lat: g.lat ?? rec.latitude, lon: g.lon ?? rec.longitude }; }).filter(p => p.lat && p.lon);
+      if (out.length) return out;
+    } catch (_) { /* source suivante */ }
+  }
+  return [];
+}
+async function capaciteAccueil(nomPoste) {
+  const cibles = [{ b: 'https://data.enedis.fr', id: 'capacites-d-accueil-des-postes-sources-s3renr' }, { b: 'https://data.enedis.fr', id: 'capacite-d-accueil-s3renr' }, { b: 'https://opendata.reseaux-energies.fr', id: 's3renr-capacites-reservees' }, { b: 'https://opendata.agenceore.fr', id: 'capacites-daccueil-s3renr' }];
+  for (const c of cibles) {
+    try {
+      const r = await fetchTimeout(`${c.b}/api/explore/v2.1/catalog/datasets/${c.id}/records?where=${encodeURIComponent(`search(*,"${nomPoste.replace(/"/g, '')}")`)}&limit=3`, 15000);
+      if (!r.ok) continue; const j = await r.json();
+      if (j.results && j.results.length) return { source: c.b + '/' + c.id, rec: j.results[0] };
+    } catch (_) { /* source suivante */ }
+  }
+  return null;
+}
+async function identifier(p) {
+  const out = { entreprises: [], parcelles: [], commune: null, adresse: null, citycode: '' };
+  const [la, lo] = p.ctr;
+  await Promise.all([
+    (async () => { try { const r = await fetchTimeout(`https://recherche-entreprises.api.gouv.fr/near_point?lat=${la}&long=${lo}&radius=0.25&per_page=10`, 15000); if (r.ok) { const j = await r.json(); out.entreprises = (j.results || []).map(e => ({ nom: S_(e.nom_complet || e.nom_raison_sociale), siren: e.siren, activite: S_(e.libelle_activite_principale || e.activite_principale), dirigeant: (e.dirigeants && e.dirigeants[0]) ? [e.dirigeants[0].prenoms, e.dirigeants[0].nom].filter(Boolean).join(' ') : '', pub: /^(41|42|43|44|71|72|73|74)/.test(S_(e.nature_juridique)) })); } } catch (_) { /* indisponible */ } })(),
+    (async () => { try { const geom = encodeURIComponent(JSON.stringify({ type: 'Point', coordinates: [lo, la] })); const r = await fetchTimeout(`https://apicarto.ign.fr/api/cadastre/parcelle?geom=${geom}`, 15000); if (r.ok) { const j = await r.json(); out.parcelles = (j.features || []).map(f => ({ idu: f.properties.idu, section: f.properties.section, numero: f.properties.numero, commune: f.properties.nom_com, contenance: f.properties.contenance })); if (out.parcelles[0]) out.commune = out.parcelles[0].commune; } } catch (_) { /* indisponible */ } })(),
+    (async () => { try { const r = await fetchTimeout(`https://api-adresse.data.gouv.fr/reverse/?lat=${la}&lon=${lo}`, 10000); const j = await r.json(); const pr = j.features?.[0]?.properties; if (pr) { out.adresse = pr.label; out.commune = out.commune || pr.city; out.citycode = pr.citycode || ''; } } catch (_) { /* indisponible */ } })(),
+  ]);
+  return out;
+}
+
+/* ── analyse ── */
+// productible de la zone : modèle intégré au centre, avec les hypothèses PV du projet
+function quickYield(lat, lon) {
+  try {
+    const tz = tzFor(lat, lon), cal = buildCalendar(2025, tz), geo = sunGeometry(cal.ts, lat, lon), y = synthYear(lat, lon, 2025, geo, cal);
+    y.geo = geo; y.cal = cal;
+    return productionStudy({ source: 'synth', years: [y] }, { ...P.pv, yieldOverride: null }, lat, lon).yieldKwhKwc;
+  } catch (e) { return 1100; }
+}
+function evalParc(p) {
+  const cov = clamp(num(P.pv.coverPct, 50), 17.5, 100) / 100, dens = pvDensity(P.pv);
+  p.regime = p.surf >= APER.grand ? 'haut' : 'bas';
+  p.echeance = p.regime === 'haut' ? APER.dGrand : APER.dPetit;
+  p.retard = Date.now() > Date.parse(p.echeance);
+  p.sOmbrage = Math.round(p.surf * 0.5); p.sPvMini = Math.round(p.surf * 0.175); p.sPv = Math.round(p.surf * cov);
+  p.kwc = Math.round(p.sPv * dens); p.prodRef = SCAN.yield; p.mwh = Math.round(p.kwc * SCAN.yield / 1000);
+  p.capex = Math.round(p.kwc * 1000 * capexPerWc(p.kwc));
+  p.raccord = p.kwc <= 36 ? 'BT ≤ 36 kVA' : p.kwc <= 250 ? 'BT 36–250 kVA' : p.kwc <= 12000 ? 'HTA (poste de livraison)' : 'HTB — étude RTE';
+  p.irve = Math.ceil(p.places / 20);
+  p.amende = p.surf >= APER.grand ? APER.amendeGrand : APER.amendePetit;
+}
+function equipements(p) {
+  const tol = +$('scan_tolpv').value;
+  p.equip = [];
+  SCAN.installs.filter(i => FILIERE_PV.test(i.filiere)).forEach(i => { const d = distAuParc(i.pt, p); if (d <= tol) p.equip.push({ type: 'ODRÉ', nom: i.nom, detail: `${i.filiere}${i.puis != null ? ' · ' + fmt(+i.puis, 3) + ' MW' : ''}${i.mes ? ' · mise en service ' + i.mes.slice(0, 10) : ''}`, dist: Math.round(d), fiable: !i.agrege, agrege: i.agrege }); });
+  SCAN.solosm.forEach(o => { const d = distAuParc(o.pt, p); if (d <= tol) p.equip.push({ type: 'OSM', nom: S_(o.tags.name || 'Générateur solaire'), detail: [o.tags['generator:output:electricity'], o.tags['generator:place'], o.tags.location].filter(Boolean).join(' · ') || 'générateur solaire', dist: Math.round(d), fiable: true }); });
+  // un enregistrement ODRÉ agrégé est placé au centroïde communal : il signale, il ne prouve pas
+  p.equipe = p.equip.some(e => e.fiable); p.suspicion = !p.equipe && p.equip.length > 0;
+}
+function scoreParc(p) {
+  if (p.equipe) return 0;
+  let s = Math.min(40, p.surf / 1000 * 4);
+  s += p.retard ? 20 : (p.regime === 'haut' ? 16 : 10);
+  s += p.distPoste != null ? Math.max(0, 15 - p.distPoste * 1.5) : 6;
+  s += (p.nom && !/^parc de stationnement$/i.test(p.nom)) ? 15 : 5;
+  s += p.suspicion ? 0 : 10;
+  return Math.round(Math.min(100, s));
+}
+const couleurParc = p => p.equipe ? '#6fd489' : (p.regime === 'haut' ? '#ff6f61' : '#ffc93c');
+async function scan() {
+  if (!MAP.map) { scanLog('Carte indisponible (hors-ligne) : le repérage nécessite la connexion.', true); return; }
+  const c = MAP.map.getCenter(), rad = +$('scan_rad').value, seuil = +$('scan_seuil').value || 1500, src = $('scan_src').value;
+  $('btn_scan').disabled = $('btn_scan_here').disabled = true;
+  scanLog('⏳ Interrogation des emprises de stationnement…');
+  SCAN.parcs = []; SCAN.diag = {}; SCAN.center = [c.lat, c.lng]; SCAN.rad = rad; SCAN.sel = null;
+  drawScan();
+  MAP.map.fitBounds(L.latLng(c.lat, c.lng).toBounds(rad * 2000), { padding: [20, 20] });
+  let brut = [];
+  if (src === 'bdtopo' || src === 'both') {
+    try {
+      const { feats } = await bdtopoParkings(c, rad);
+      feats.forEach(({ f, couche }) => {
+        const rings = ringsDepuisGeoJSON(f.geometry); if (!rings.length) return;
+        const p = f.properties || {};
+        brut.push({ src: 'BD TOPO', couche, rings, props: p, nom: S_(p.toponyme || p.nom || p.nature_detaillee || p.nature || 'Parc de stationnement'), ref: S_(p.cleabs || f.id || '') });
+      });
+    } catch (_) { SCAN.diag.bdtopoErr = true; }
+  }
+  if (src === 'osm' || src === 'both' || (src === 'bdtopo' && !brut.length)) {
+    try {
+      const j = await osmParkings(c, rad);
+      const couvert = ['underground', 'multi-storey', 'rooftop', 'carports', 'sheds', 'garage_boxes', 'building', 'layby'];
+      (j.elements || []).forEach(el => {
+        const t = el.tags || {};
+        if (couvert.includes(t.parking) || t.location === 'underground' || t.covered === 'yes') return;
+        let rings = [];
+        if (el.type === 'way' && el.geometry) rings = [{ role: 'outer', pts: el.geometry.map(p => [p.lat, p.lon]) }];
+        else if (el.type === 'relation' && el.members) rings = el.members.filter(m => m.geometry).map(m => ({ role: m.role === 'inner' ? 'inner' : 'outer', pts: m.geometry.map(p => [p.lat, p.lon]) }));
+        if (!rings.length) return;
+        brut.push({ src: 'OSM', couche: 'amenity=parking', rings, props: t, nom: S_(t.name || t.operator || t.brand || t['addr:street'] || 'Parc de stationnement'), ref: `https://www.openstreetmap.org/${el.type}/${el.id}`, capacity: num(t.capacity, NaN) });
+      });
+      if (src === 'bdtopo' && brut.length) SCAN.diag.repliOsm = true;
+    } catch (_) { SCAN.diag.osmErr = true; }
+  }
+  const done = () => { $('btn_scan').disabled = $('btn_scan_here').disabled = false; renderScan(); saveScan(); };
+  if (!brut.length) { done(); scanLog('Aucune emprise de stationnement retournée sur cette zone (ou services indisponibles). Élargissez le rayon ou changez de source.', true); return; }
+  brut.forEach(b => { let s = 0; b.rings.forEach(r => { s += (r.role === 'inner' ? -1 : 1) * polyAreaM2(r.pts); }); b.surf = Math.abs(s); b.bbox = bboxOf(b.rings); });
+  const groupes = $('scan_fusion').checked ? regrouper(brut, +$('scan_tol').value) : brut.map(b => [b]);
+  groupes.forEach((g, i) => {
+    const surf = Math.round(g.reduce((s, b) => s + b.surf, 0));
+    if (surf < seuil) return;
+    const rings = g.flatMap(b => b.rings), outer = rings.find(r => r.role !== 'inner') || rings[0];
+    const caps = g.map(b => b.capacity).filter(fin);
+    SCAN.parcs.push({ id: 'p' + i, nom: g.map(b => b.nom).find(n => n && !/^parc de stationnement$/i.test(n)) || 'Parc de stationnement', surf, rings, morceaux: g.length,
+      src: [...new Set(g.map(b => b.src))].join(' + '), couche: g[0].couche, props: g[0].props, ref: g[0].ref, ctr: centroidOf(openRing(outer.pts)),
+      capacity: caps.length === g.length ? caps.reduce((a, b) => a + b, 0) : null, places: caps.length === g.length ? caps.reduce((a, b) => a + b, 0) : Math.round(surf / 25) });
+  });
+  if (!SCAN.parcs.length) { done(); scanLog(`${fmt(brut.length)} emprise(s) trouvée(s), aucune ≥ ${fmt(seuil)} m². Abaissez le seuil ou augmentez la distance de regroupement.`); return; }
+  scanLog(`⏳ ${SCAN.parcs.length} parc(s) retenu(s) : productible, réseau et installations existantes…`);
+  SCAN.yield = quickYield(c.lat, c.lng);
+  [SCAN.postes, SCAN.installs, SCAN.solosm] = await Promise.all([
+    postesSources(c.lat, c.lng, rad + 20),
+    $('scan_odre').checked ? odreInstallations(c.lat, c.lng, rad) : Promise.resolve([]),
+    $('scan_solosm').checked ? osmSolaire(c, rad) : Promise.resolve([]),
+  ]);
+  SCAN.parcs.forEach(p => {
+    evalParc(p);
+    if (SCAN.postes.length) { let best = null; SCAN.postes.forEach(ps => { const d = distKm(p.ctr[0], p.ctr[1], ps.lat, ps.lon); if (!best || d < best.d) best = { d, ps }; }); p.poste = best.ps; p.distPoste = best.d; }
+    equipements(p); p.score = scoreParc(p);
+  });
+  done();
+  const nEq = SCAN.parcs.filter(p => p.equipe).length;
+  scanLog(`${SCAN.parcs.length} parc(s) ≥ ${fmt(seuil)} m² · ${fmt(brut.length)} emprise(s) brute(s) · productible ≈ ${fmt(SCAN.yield)} kWh/kWc${nEq ? ` · ${nEq} déjà équipé(s), écarté(s)` : ''}${SCAN.diag.repliOsm ? ' · BD TOPO muette ici : repli OpenStreetMap' : ''}.`);
+}
+function reevalScan() { if (!SCAN.parcs.length) return; SCAN.parcs.forEach(p => { if (SCAN.yield) evalParc(p); equipements(p); p.score = scoreParc(p); }); renderScan(); saveScan(); }
+
+/* ── affichage ── */
+function scanLayers(on) {
+  if (!MAP.map) return;
+  if (!SCAN.layer) {
+    SCAN.layer = L.layerGroup(); SCAN.aux = L.layerGroup();
+    SCAN.legend = L.control({ position: 'bottomleft' });
+    SCAN.legend.onAdd = () => { const d = L.DomUtil.create('div', 'mlegend'); d.innerHTML = '<i style="background:#ff6f61"></i>≥ 10 000 m² — 01/07/2026<br><i style="background:#ffc93c"></i>1 500 – 10 000 m² — 01/07/2028<br><i style="background:#6fd489"></i>Déjà équipé (à vérifier)<br><i style="background:#49c6e5;border-radius:50%"></i>Poste source<br><i style="background:#6fd489;border-radius:50%"></i>Installation ODRÉ'; return d; };
+  }
+  [SCAN.layer, SCAN.aux].forEach(l => { if (on && !MAP.map.hasLayer(l)) l.addTo(MAP.map); if (!on && MAP.map.hasLayer(l)) MAP.map.removeLayer(l); });
+  if (SCAN.circle) { if (on) SCAN.circle.addTo(MAP.map); else SCAN.circle.remove(); }
+  if (on) SCAN.legend.addTo(MAP.map); else SCAN.legend.remove();
+  if (on) { MAP.zones.remove(); MAP.layout.remove(); MAP.osm.remove(); MAP.handles.remove(); if (MAP.marker) MAP.marker.remove(); }
+  else { MAP.osm.addTo(MAP.map); MAP.layout.addTo(MAP.map); MAP.zones.addTo(MAP.map); MAP.handles.addTo(MAP.map); if (MAP.marker) MAP.marker.addTo(MAP.map); }
+}
+function drawScan() {
+  if (!MAP.map) return;
+  scanLayers(CUR_STEP === 0);
+  SCAN.layer.clearLayers(); SCAN.aux.clearLayers();
+  if (SCAN.circle) SCAN.circle.remove();
+  SCAN.circle = SCAN.center ? L.circle(SCAN.center, { radius: SCAN.rad * 1000, color: '#ffc93c', weight: 1, dashArray: '6 6', fill: false, interactive: false }) : null;
+  if (SCAN.circle && CUR_STEP === 0) SCAN.circle.addTo(MAP.map);
+  const show = $('scan_showdone').checked;
+  SCAN.parcs.filter(p => show || !p.equipe).forEach(p => {
+    const sel = SCAN.sel === p.id;
+    const poly = L.polygon(p.rings.map(r => r.pts), { color: sel ? '#ffffff' : couleurParc(p), weight: sel ? 3 : 2, fillColor: couleurParc(p), fillOpacity: p.equipe ? 0.1 : 0.25, dashArray: p.equipe ? '5 5' : null }).addTo(SCAN.layer);
+    poly.bindTooltip(`${esc(p.nom)} — ${fmt(p.surf)} m²${p.equipe ? ' (déjà équipé)' : ''}`, { sticky: true });
+    poly.on('click', ev => { L.DomEvent.stop(ev); ficheParc(p.id); });
+  });
+  SCAN.postes.forEach(ps => L.circleMarker([ps.lat, ps.lon], { radius: 6, color: '#49c6e5', weight: 2, fillOpacity: 0.35 }).bindPopup(`<b>Poste source ${esc(ps.nom)}</b><br>${esc(ps.commune)}`).addTo(SCAN.aux));
+  SCAN.installs.filter(i => FILIERE_PV.test(i.filiere)).forEach(i => L.circleMarker(i.pt, { radius: 5, color: '#6fd489', weight: 2, fillOpacity: 0.4 }).bindPopup(`<b>${esc(i.nom)}</b><br>${esc(i.filiere)}${i.agrege ? '<br><i>enregistrement agrégé (commune)</i>' : ''}`).addTo(SCAN.aux));
+}
+function renderScan() {
+  drawScan();
+  const act = SCAN.parcs.filter(p => !p.equipe);
+  const Su = act.reduce((s, p) => s + p.surf, 0), K = act.reduce((s, p) => s + p.kwc, 0), M = act.reduce((s, p) => s + p.mwh, 0);
+  $('scan_kpis').innerHTML = kpi('Parcs à équiper', act.length ? fmt(act.length) : '—', act.filter(p => p.regime === 'haut').length ? `dont ${act.filter(p => p.regime === 'haut').length} ≥ 10 000 m²` : '')
+    + kpi('Surface cumulée', act.length ? fmt(Su / 10000, 1) + ' ha' : '—') + kpi('Puissance PV', act.length ? kw(K) : '—', act.length ? `couverture ${fmt(num(P.pv.coverPct, 50), 1)} %` : '') + kpi('Production', act.length ? kwh(M * 1000) + '/an' : '—');
+  const tri = $('scan_tri').value, show = $('scan_showdone').checked;
+  const arr = SCAN.parcs.filter(p => show || !p.equipe).sort((a, b) => tri === 'surf' ? b.surf - a.surf : tri === 'score' ? b.score - a.score : tri === 'ech' ? (Date.parse(a.echeance) - Date.parse(b.echeance) || b.surf - a.surf) : (a.distPoste ?? 99) - (b.distPoste ?? 99));
+  $('scan_list').innerHTML = arr.map(p => {
+    let tag = p.equipe ? '<span class="tg done">Déjà équipé</span>' : p.retard ? '<span class="tg due">Échéance dépassée</span>' : (p.regime === 'haut' ? '<span class="tg due">01/07/2026</span>' : '<span class="tg soon">01/07/2028</span>');
+    if (p.suspicion) tag += '<span class="tg">Installation à proximité</span>';
+    if (p.distPoste != null) tag += `<span class="tg grid">${fmt(p.distPoste, 1)} km — ${esc(p.poste.nom)}</span>`;
+    tag += `<span class="tg">${esc(p.src)}${p.morceaux > 1 ? ' · ' + p.morceaux + ' emprises' : ''}</span>`;
+    return `<div class="pc ${p.equipe ? 'eq' : ''} ${SCAN.sel === p.id ? 'on' : ''}" data-pid="${p.id}"><div class="t"><div><div class="nm">${esc(p.nom)}</div>
+      <div class="meta">${fmt(p.places)} places${p.capacity ? '' : ' est.'} · ${kw(p.kwc)} · ${kwh(p.mwh * 1000)}/an · score ${p.score}</div></div><div class="sf">${fmt(p.surf)} m²</div></div>${tag}
+      <div style="margin-top:8px;display:flex;gap:6px"><button type="button" class="btn sm" data-pfiche="${p.id}">Fiche</button><button type="button" class="btn sm primary" data-padopt="${p.id}">Simuler ce parking →</button></div></div>`;
+  }).join('') || `<div class="note">${SCAN.parcs.length ? 'Aucun parc à afficher avec ces filtres.' : 'Lancez une analyse pour lister les parcs de la zone.'}</div>`;
+}
+$('scan_list').addEventListener('click', e => {
+  const a = e.target.closest('[data-padopt]'), f = e.target.closest('[data-pfiche]'), c = e.target.closest('[data-pid]');
+  if (a) { adoptParc(a.dataset.padopt); return; }
+  if (f) { ficheParc(f.dataset.pfiche); return; }
+  if (c) { const p = SCAN.parcs.find(x => x.id === c.dataset.pid); if (p && MAP.map) { SCAN.sel = p.id; MAP.map.fitBounds(L.latLngBounds(p.rings.flatMap(r => r.pts)), { padding: [60, 60], maxZoom: 18 }); renderScan(); } }
+});
+async function ficheParc(id) {
+  const p = SCAN.parcs.find(x => x.id === id); if (!p) return;
+  SCAN.sel = id; renderScan();
+  if (MAP.map) MAP.map.fitBounds(L.latLngBounds(p.rings.flatMap(r => r.pts)), { padding: [60, 60], maxZoom: 18 });
+  showModal(`<h2>${esc(p.nom)}</h2><p class="note">⏳ Cadastre, entreprises à proximité et capacité du réseau…</p>`);
+  const [ident, capa] = await Promise.all([identifier(p), p.poste ? capaciteAccueil(p.poste.nom) : Promise.resolve(null)]);
+  p.adresse = ident.adresse; p.commune = ident.commune; p.citycode = ident.citycode;
+  const fi = (l, v) => `<div class="fi"><span>${l}</span><b>${v}</b></div>`;
+  const equipHtml = p.equip.length ? p.equip.map(e => `<div class="fi" style="margin-bottom:6px"><b>${esc(e.nom)}</b> <span class="tg ${e.fiable ? 'done' : ''}">${e.type}</span><span>${esc(e.detail)} · à ${fmt(e.dist)} m${e.agrege ? ' · enregistrement agrégé au centroïde communal' : ''}</span></div>`).join('') : '<div class="fi">Aucune installation solaire rattachée à ce parc.</div>';
+  const ent = ident.entreprises.length ? ident.entreprises.map(e => `<div class="fi" style="margin-bottom:8px"><b>${esc(e.nom)}</b>${e.pub ? ' <span class="tg">public</span>' : ''}<span>SIREN ${esc(e.siren)} · ${esc(e.activite)}${e.dirigeant ? ' · ' + esc(e.dirigeant) : ''}</span><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/${encodeURIComponent(e.siren)}" target="_blank" rel="noopener">Annuaire des entreprises →</a></div>`).join('') : '<div class="fi">Aucun établissement recensé à moins de 250 m (ou service indisponible).</div>';
+  const parc = ident.parcelles.length ? ident.parcelles.map(c => fi('Parcelle', `${esc(c.section)} ${esc(c.numero)} <span style="font-weight:400;color:var(--muted)">· ${esc(c.commune)} · IDU ${esc(c.idu)} · ${fmt(c.contenance)} m²</span>`)).join('') : '<div class="fi">Parcelle non résolue.</div>';
+  const capaHtml = capa ? (() => { const ch = Object.entries(capa.rec).filter(([k, v]) => typeof v !== 'object' && /capacit|disponible|reserv|puissance|s3renr|quote/i.test(k)); return ch.length ? `<div class="fgrid2">${ch.map(([k, v]) => fi(esc(k.replace(/_/g, ' ')), typeof v === 'number' ? fmt(v, 1) : esc(v))).join('')}</div>` : '<div class="fi">Enregistrement trouvé sans champ de capacité exploitable.</div>'; })() : '<div class="fi">Capacité S3REnR non récupérée automatiquement — à vérifier sur <a href="https://www.capareseau.fr" target="_blank" rel="noopener">Caparéseau</a>.</div>';
+  const sec = (t, b) => `<h3 style="margin:14px 0 6px">${t}</h3>${b}`;
+  showModal(`<div class="cardhead"><div><h2>${esc(p.nom)}</h2><div class="note">${esc(ident.adresse || ident.commune || '')} · ${p.ctr[0].toFixed(5)}, ${p.ctr[1].toFixed(5)} · score ${p.score}/100</div></div><button class="btn sm ghost" type="button" data-close aria-label="Fermer">✕</button></div>`
+    + (p.equipe ? '<div class="msg ok">Parc écarté : une installation solaire est rattachée à cette emprise. À confirmer sur photo aérienne.</div>' : '')
+    + (p.suspicion ? '<div class="msg warn">Une installation solaire figure à proximité, mais via un enregistrement agrégé à la commune : vérification visuelle recommandée.</div>' : '')
+    + sec('Statut vis-à-vis de l’obligation', `<div class="fgrid2">${fi('Surface retenue', fmt(p.surf) + ' m²')}${fi('Composition', `${p.morceaux} emprise(s) · ${esc(p.src)}`)}${fi('Régime', p.regime === 'haut' ? '≥ 10 000 m²' : '1 500 – 10 000 m²')}${fi('Échéance', `<span style="color:${p.retard ? 'var(--bad)' : 'inherit'}">${dateFr(p.echeance)}${p.retard ? ' — dépassée' : ''}</span>`)}${fi('À ombrager (50 %)', fmt(p.sOmbrage) + ' m²')}${fi('Minimum PV loi Huwart (17,5 %)', fmt(p.sPvMini) + ' m²')}${fi('Sanction maximale', eur(p.amende) + '/an')}${fi('Places', fmt(p.places) + (p.capacity ? '' : ' (est.)'))}</div>
+      <p class="note">Report possible sous conditions cumulatives (contrat d’engagement avec acompte, puis bon de commande) : 01/01/2028 pour les parcs ≥ 10 000 m², jusqu’en 2030 pour les autres. Exonérations à instruire au cas par cas.</p>`)
+    + sec('Potentiel (estimation rapide)', `<div class="fgrid2">${fi('Surface PV retenue', fmt(p.sPv) + ' m²')}${fi('Puissance crête', kw(p.kwc))}${fi('Productible local', fmt(p.prodRef) + ' kWh/kWc')}${fi('Production', kwh(p.mwh * 1000) + '/an')}${fi('Investissement indicatif', keur(p.capex))}${fi('Points de recharge (1 / 20 places)', fmt(p.irve))}</div>`)
+    + sec('Équipement existant', equipHtml)
+    + sec('Propriétaire / exploitant présumé', parc + `<div style="margin-top:8px">${ent}</div><p class="note">Le propriétaire foncier n’est pas une donnée ouverte : confirmation par relevé de propriété ou auprès de l’occupant.</p>`)
+    + sec('Réseau', `<div class="fgrid2">${fi('Poste source le plus proche', p.poste ? esc(p.poste.nom) : '—')}${fi('Distance', p.distPoste != null ? fmt(p.distPoste, 1) + ' km' : '—')}${fi('Raccordement attendu', p.raccord)}</div><div style="margin-top:8px">${capaHtml}</div>`)
+    + `<div class="stepnav" style="margin-top:16px"><a class="btn" href="https://www.google.com/maps/@?api=1&map_action=map&center=${p.ctr[0]},${p.ctr[1]}&zoom=19&basemap=satellite" target="_blank" rel="noopener">Vue satellite ↗</a><button class="btn primary" type="button" data-padopt2="${p.id}">Simuler ce parking en détail →</button></div>`);
+}
+$('modal').addEventListener('click', e => { const b = e.target.closest('[data-padopt2]'); if (b) { $('modal').hidden = true; adoptParc(b.dataset.padopt2); } });
+// ouverture d'un parc repéré dans le simulateur : hypothèses du projet en cours conservées
+function adoptParc(id) {
+  const p = SCAN.parcs.find(x => x.id === id); if (!p) return;
+  const q = JSON.parse(JSON.stringify(P));
+  q.id = uid(); q.created = new Date().toISOString(); q.name = p.nom === 'Parc de stationnement' ? `Parking — ${p.commune || 'repéré'}` : p.nom;
+  q.site = { label: p.adresse || p.nom, lat: +p.ctr[0].toFixed(6), lon: +p.ctr[1].toFixed(6), city: p.commune || '', citycode: p.citycode || '' };
+  const outers = p.rings.filter(r => r.role !== 'inner');
+  const hasHoles = p.rings.length > outers.length;
+  q.parking = { ...newProject().parking, kind: P.parking.kind,
+    zones: outers.map((r, i) => ({ id: uid(), name: outers.length > 1 ? `Emprise ${i + 1}` : 'Emprise du parc', pts: openRing(r.pts).map(x => [+x[0].toFixed(7), +x[1].toFixed(7)]), src: p.src.startsWith('BD') ? 'bdtopo' : 'osm', capacity: null })),
+    surface: hasHoles ? p.surf : null, places: p.capacity || null };
+  q.scan = { source: p.src, morceaux: p.morceaux, poste: p.poste ? p.poste.nom : null, distPoste: p.distPoste ?? null, raccord: p.raccord, score: p.score, equip: p.equip.length, ref: p.ref };
+  q.pv.azAuto = true;
+  loadProject(q, null);
+  goStep(1);
+  toast(`« ${esc(q.name)} » ouvert dans le simulateur : vérifiez le contour sur la photo aérienne.`);
+}
+// exports du repérage
+$('btn_scan_csv').addEventListener('click', () => {
+  if (!SCAN.parcs.length) { toast('Analysez d’abord une zone.'); return; }
+  const cols = ['nom', 'source', 'emprises', 'surface_m2', 'regime', 'echeance', 'deja_equipe', 'indices_equipement', 'places', 'surface_pv_m2', 'kwc', 'mwh_an', 'capex_eur', 'poste_source', 'distance_km', 'raccordement', 'score', 'lat', 'lon'];
+  const l = [cols.join(';')].concat(SCAN.parcs.map(p => [`"${S_(p.nom).replace(/"/g, '')}"`, p.src, p.morceaux, p.surf, p.regime === 'haut' ? '>=10000 m2' : '1500-10000 m2', p.echeance, p.equipe ? 'oui' : 'non', p.equip.length, p.places, p.sPv, p.kwc, p.mwh, p.capex, p.poste ? p.poste.nom : '', p.distPoste != null ? p.distPoste.toFixed(2).replace('.', ',') : '', p.raccord, p.score, p.ctr[0].toFixed(6), p.ctr[1].toFixed(6)].join(';')));
+  download('apercu-solaire-parkings-assujettis.csv', '﻿' + l.join('\r\n'), 'text/csv;charset=utf-8');
+});
+$('btn_scan_geo').addEventListener('click', () => {
+  if (!SCAN.parcs.length) { toast('Analysez d’abord une zone.'); return; }
+  const fc = { type: 'FeatureCollection', features: SCAN.parcs.map(p => ({ type: 'Feature', properties: { nom: p.nom, source: p.src, emprises: p.morceaux, surface_m2: p.surf, regime: p.regime, echeance: p.echeance, deja_equipe: p.equipe, kwc: p.kwc, mwh_an: p.mwh, poste_source: p.poste ? p.poste.nom : null, distance_km: p.distPoste ?? null, score: p.score },
+    geometry: { type: 'MultiPolygon', coordinates: p.rings.filter(r => r.role !== 'inner').map(r => [r.pts.map(c => [c[1], c[0]])]) } })) };
+  download('apercu-solaire-parkings-assujettis.geojson', JSON.stringify(fc), 'application/geo+json');
+});
+// persistance de la dernière analyse
+function saveScan() {
+  const o = { center: SCAN.center, rad: SCAN.rad, yield: SCAN.yield, postes: SCAN.postes, installs: SCAN.installs.slice(0, 300), solosm: SCAN.solosm.slice(0, 300), parcs: SCAN.parcs.map(p => ({ ...p })) };
+  if (!LS.set('omb.scan', o)) LS.del('omb.scan');
+}
+function restoreScan() {
+  const o = LS.get('omb.scan', null); if (!o || !o.parcs) { renderScan(); return; }
+  Object.assign(SCAN, { center: o.center, rad: o.rad, yield: o.yield, postes: o.postes || [], installs: o.installs || [], solosm: o.solosm || [], parcs: o.parcs });
+  renderScan();
+  if (o.parcs.length) scanLog(`Dernière analyse : ${o.parcs.length} parc(s) — relancez pour actualiser.`);
+}
+// commandes du repérage
+const setV = (id, v) => { $(id).textContent = v; };
+$('scan_rad').addEventListener('input', e => setV('scan_rad_v', fmt(+e.target.value, 1)));
+$('scan_tol').addEventListener('input', e => setV('scan_tol_v', e.target.value));
+$('scan_tolpv').addEventListener('input', e => setV('scan_tolpv_v', e.target.value));
+$('scan_tolpv').addEventListener('change', reevalScan);
+$('scan_tri').addEventListener('change', renderScan);
+$('scan_showdone').addEventListener('change', renderScan);
+$('btn_scan').addEventListener('click', () => scan());
+$('btn_scan_here').addEventListener('click', () => scan());
+let _ssugg = [];
+$('scan_q').addEventListener('input', debounce(async () => {
+  const q = $('scan_q').value.trim();
+  if (q.length < 3) { $('scan_sugg').innerHTML = ''; return; }
+  try { _ssugg = await geocode(q); $('scan_sugg').innerHTML = _ssugg.map((s, i) => `<li data-i="${i}">${esc(s.label)}<small>${esc(s.context || s.city)}</small></li>`).join(''); }
+  catch (_) { $('scan_sugg').innerHTML = '<li>Recherche d’adresse indisponible — déplacez la carte puis « Analyser la vue carte ».</li>'; }
+}, 280));
+$('scan_q').addEventListener('keydown', e => { if (e.key === 'Enter' && _ssugg[0]) { e.preventDefault(); pickScan(0); } });
+$('scan_sugg').addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) pickScan(+li.dataset.i); });
+function pickScan(i) {
+  const s = _ssugg[i]; if (!s) return;
+  $('scan_q').value = s.label; $('scan_sugg').innerHTML = ''; _ssugg = [];
+  if (MAP.map) { MAP.map.setView([s.lat, s.lon], 15); scan(); }
+}
+
 init();
 </script>
 </body>
